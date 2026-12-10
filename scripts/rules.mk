@@ -49,8 +49,7 @@ ifndef PARALLEL_SIM_LINK
 PARALLEL_SIM_LINK:=8
 endif
 
-BSC_FLAGS=-cross-info \
-          -parallel-sim-link $(PARALLEL_SIM_LINK) \
+BSC_FLAGS=-parallel-sim-link $(PARALLEL_SIM_LINK) \
           $(EXTRA_FLAGS)
 
 ifdef VERBOSE
