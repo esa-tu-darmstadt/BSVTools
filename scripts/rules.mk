@@ -157,8 +157,14 @@ sim: $(BUILDDIR)/$(OUTFILE)
 	@echo Simulating $<
 	$(SILENTCMD)cd $(BUILDDIR) && $(BASH) -c './$(OUTFILE) $(RUN_FLAGS) | tee simresult.tmp; (! grep -q "ERROR" simresult.tmp); retVal=$$?; $(RM) simresult.tmp; exit $${retVal}'
 
+# BSC compiles foreign C/C++ sources into objects alongside the sources.
+# Relative source paths are resolved from BUILDDIR, where linking runs.
+BDPI_OBJECTS = $(addsuffix .o,$(basename $(filter %.c %.cc %.cpp %.cxx,$(C_FILES) $(CPP_FILES))))
+BDPI_CLEAN_FILES = $(filter /%,$(BDPI_OBJECTS)) $(addprefix $(BUILDDIR)/,$(filter-out /%,$(BDPI_OBJECTS)))
+
 clean:
 	@echo "Cleaning working files"
+	$(SILENTCMD)$(RM) -f -- $(BDPI_CLEAN_FILES)
 	$(SILENTCMD)$(RM) -f $(BUILDDIR)/*.bo
 	$(SILENTCMD)$(RM) -f $(BUILDDIR)/*.ba
 	$(SILENTCMD)$(RM) -f $(BUILDDIR)/*.o
